@@ -19,6 +19,8 @@ const [featured, ...more] = articles;
 // Home carousel: shorter reviews only, so each card reads at a glance. All of
 // them are on /reviews/. These are South Florida reviews (see docs/resenas.md).
 const homeReviews = googleReviews.filter((r) => r.text.length <= 340);
+// Longer reviews get wider cards so every card ends up about the same height.
+const revWidth = (t: string) => Math.max(280, Math.min(520, Math.round(t.length * 1.35 + 130)));
 const rail = [
   ['top', 'Overview'], ['services', 'Services'], ['process', 'How it works'], ['offices', 'Offices'],
   ['property', 'Your property'], ['projects', 'Projects'], ['reviews', 'Reviews'], ['insights', 'Insights'], ['talk', 'Contact'],
@@ -307,7 +309,7 @@ const stages = [
         <div class="marquee" data-marquee>
           <div class="marquee-view" role="region" aria-label="Client reviews" tabindex="0">
             <div class="marquee-track" data-marquee-track>
-              {homeReviews.map((r, i) => <ReviewCard review={r} class={`rv d${(i % 4) + 1}`} />)}
+              {homeReviews.map((r, i) => <ReviewCard review={r} class:list={[`rv d${(i % 4) + 1}`, { 'rev-long': r.text.length > 230 }]} style={`--w:${revWidth(r.text)}px`} />)}
             </div>
           </div>
         </div>
