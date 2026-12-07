@@ -38,7 +38,9 @@ Mientras `PUBLIC_REVIEW_MODE` no sea `false`, el sitio muestra estas advertencia
 - [x] Reseñas (21 nov 2026): 12 reseñas de Google de Florida, copiadas de la hoja «WRG · Historial de reseñas», en `/reviews/`, About y Miami. Se quitaron los dos testimonios sin fuente. Detalle en [resenas.md](resenas.md).
 - [x] Enlace al perfil de Google Business de Florida: botón «Read all reviews on Google» en `/reviews/`.
 - [ ] West Palm Beach y Georgia siguen sin reseñas propias.
-- [ ] Perfiles de expertos (hasta 3): nombre, cargo y credenciales. La sección de About ya es pública con los dos retratos aprobados, sin nombres.
+- [x] About completado con la información del About del sitio anterior (7 dic 2026): historia («How we grew», desde 2005), presentación y citas de Henry Dow, equipo de liderazgo (Henry Dow, Founder & CEO; Monica Martinez, Sales Manager), los cuatro valores (Quality, Integrity, Relationships, Transparency) y la lista «Why WRG?».
+- [ ] About · «Why WRG?»: «Free estimate», «Direct insurance billing», «No money upfront» y «Competitive pricing» vienen del sitio anterior pero no están en la lista de afirmaciones validadas. Se muestran con una nota de revisión; confirmar antes del lanzamiento.
+- [ ] About · credenciales del equipo: el sitio anterior no las publica; añadirlas solo si WRG las aporta.
 - [ ] Blog: los 4 artículos son textos editoriales nuevos (12 nov 2026), escritos con guías públicas de EPA, CDC, OSHA, USFA e IICRC citadas al pie, mientras se migran los del sitio anterior. Falta la revisión profesional de WRG, el autor y la fecha de cada uno.
 - [x] Migración del blog (13 nov 2026): los 52 artículos del sitio anterior están en `src/content/blog/`, con la misma URL que tenían (no necesitan redirección), su fecha original e imagen destacada. Detalle en [blog-migracion.md](blog-migracion.md).
 - [ ] Blog migrado: confirmar el autor de cada artículo (hoy todos firman «WRG Team»; el sitio anterior mostraba «WRG Team» o «Felipe») y revisar las afirmaciones de licencias y certificaciones que traen algunos textos (ver blog-migracion.md).

@@ -4,9 +4,31 @@ import { reviewById } from '../data/reviews';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import { aboutHero, experts, projectMain as pm } from '../data/photos';
+
+// Copy below comes from WRG's About page on its previous site (Dec 2026),
+// lightly edited for length; see docs/pendientes.md for what still needs review.
+const leaders = [
+  { name: 'Henry Dow', role: 'Founder & CEO', img: experts[0] },
+  { name: 'Monica Martinez', role: 'Sales Manager', img: experts[1] },
+];
+const values = [
+  ['Quality', 'WRG has been results-driven from the very beginning: high-quality service, with the client’s best interests as the top priority.'],
+  ['Integrity', 'Behaving ethically is a critical part of our success. We do the right thing because there is no alternative.'],
+  ['Relationships', 'Our clients are the lifeblood of our business and our most important stakeholders. We strive to make a positive impact in their lives.'],
+  ['Transparency', 'We keep clear channels of communication with our clients, and we put honesty, health and safety first.'],
+];
+const why = ['Available 24/7', 'Fast response time', 'Family-owned', 'Insured & certified', 'Free estimate', 'Direct insurance billing', 'No money upfront', 'Competitive pricing'];
+const story = [
+  ['2005', 'A different kind of restoration company', 'After years in the insurance industry, Henry Dow had seen firsthand how some restoration companies worked: undeliverable promises, scare tactics and over-billing. He saw the need for a trustworthy, ethical restoration company, and WRG began serving Miami with a few employees under a franchise.'],
+  ['Growth', 'Earning trust, one client at a time', 'It was not easy. The team sometimes lost jobs to competitors who made false promises. But growth in Miami moved steadily as the team showed its service standards to each client.'],
+  ['Independence', 'The name became WRG', 'WRG soon established itself independently. Clients did not yet know the name “WRG,” but they knew and trusted Henry and his team. Word of mouth, recommendations and community involvement carried the company across South Florida and beyond.'],
+  ['Today', 'Locally owned, ready around the clock', 'WRG is locally owned and operated, with offices in Miami, West Palm Beach and Smyrna, and a team ready for large-scale cleaning, restoration projects and major storm scenarios, 24 hours a day, seven days a week.'],
+];
 import { reviewMode } from '../data/site';
+import Icon from '../components/Icon.astro';
+import CopyNumber from '../components/CopyNumber.astro';
 ---
-<BaseLayout title="About" description="The Water Restoration Group provides property restoration and reconstruction from offices in Miami, West Palm Beach and Smyrna." active="about">
+<BaseLayout title="About" description="Founded in Miami in 2005, The Water Restoration Group is a family-owned restoration company led by Henry Dow, with offices in Miami, West Palm Beach and Smyrna." active="about">
 
     <section class="sec ihero bg-canvas" aria-labelledby="t">
       <div class="wrap">
@@ -14,17 +36,94 @@ import { reviewMode } from '../data/site';
         <div class="ihero-grid" style="align-items: center">
           <div class="ihero-copy">
             <p class="eyebrow">About WRG</p>
-            <h1 class="h1" id="t">Restoring properties. <span class="soft">Supporting people.</span></h1>
-            <p class="lead">Property restoration is about more than the work on a building. It also involves the people making decisions, coordinating access and waiting to understand what happens next. A family-owned and operated business, WRG has served the South Florida community for more than 20 years.</p>
+            <h1 class="h1" id="t">A leader in disaster restoration. <span class="soft">Property damage restoration, redefined.</span></h1>
+            <p class="lead">For more than 20 years, The Water Restoration Group has offered quality service and peace of mind to homeowners and business owners during emergencies of all kinds, with 24/7 emergency services for high-rise residential and commercial properties in South Florida. Emergencies are stressful for everyone involved; WRG brings the expertise you need and the peace of mind you want.</p>
             <div class="cta-row"><a class="lnk" href="/projects/">See documented projects</a><a class="lnk" href="/reviews/">Read client reviews</a></div>
           </div>
           <Photo src={aboutHero.src} alt={aboutHero.alt} max={aboutHero.max} position={aboutHero.pos} sizes="(min-width: 1024px) 480px, 100vw" style="aspect-ratio: 5 / 4; border-radius: 48px clamp(80px, 10cqi, 150px) 48px 48px" depth={0.07} priority />
         </div>
-        <div class="facts-row">
-          <div><b>More than 20 years</b><span>Serving the South Florida community</span></div>
-          <div><b>4,000+</b><span>Projects completed</span></div>
-          <div><b>45 minutes or less</b><span>Rapid response time</span></div>
-          <div><b>24/7</b><span>Emergency phone support</span></div>
+        <dl class="stats" aria-label="At a glance" data-count-group>
+          <div class="stat rv"><dt>Years serving South Florida</dt><dd><span data-count="20">20</span>+</dd></div>
+          <div class="stat rv d2"><dt>Projects completed</dt><dd><span data-count="4000">4,000</span>+</dd></div>
+          <div class="stat rv d3"><dt>Or less rapid response time</dt><dd><span data-count="45">45</span><small>min</small></dd></div>
+          <div class="stat rv d4"><dt>Emergency phone support</dt><dd><span data-count="24">24</span>/7</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- The WRG story -->
+    <section class="sec bg-white" data-cur="" aria-labelledby="st">
+      <span class="cur" aria-hidden="true"></span>
+      <span class="cur-node" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="story">
+          <div class="split-head">
+            <p class="eyebrow">The WRG story</p>
+            <h2 class="h2" id="st">How we grew</h2>
+            <p class="muted">Since 2005, WRG has been dedicated to offering peace of mind during any emergency restoration situation. We continue to do so every day.</p>
+          </div>
+          <ol class="story-steps tl">
+            <li class="rail" aria-hidden="true"></li>
+            {story.map(([k, h, d], i) => (
+              <li class={`story-step rv${i ? ` d${i + 1}` : ''}`}><span class="step-n tl-k">{k}</span><div><h3>{h}</h3><p>{d}</p></div></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet our CEO -->
+    <section class="sec sheet dark ceo" data-tone="dark" aria-labelledby="ceo">
+      <div class="wrap">
+        <div class="ceo-grid">
+          <div class="split-head ceo-body">
+            <p class="eyebrow">Meet our CEO</p>
+            <h2 class="h2" id="ceo">Henry Dow</h2>
+            <p class="topic">Founder &amp; CEO</p>
+            <p class="lead">Before founding WRG, Henry Dow was a catastrophe property adjuster. For 20 years, he traveled around the country adjusting insurance claims in areas affected by natural disasters.</p>
+            <p>His experience in the property damage and insurance industry allows WRG to help clients be more proactive and assertive when managing and documenting an insurance claim involving their property.</p>
+          </div>
+          <div class="ceo-quotes">
+            <blockquote class="ceo-q rv">“I saw a lot of poor ethics, fraud and bad business coming from these companies, so I thought there was an opportunity for someone honest to come into the playing field.”</blockquote>
+            <blockquote class="ceo-q rv d2">“If we believe there will be an insurance coverage issue, we will stop and take the time to discuss it with our clients and come up with a plan, as opposed to just doing the work and then billing them for something they might not have money for.”</blockquote>
+            <p class="ceo-sig">— Henry Dow, Founder &amp; CEO</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership team -->
+    <section class="sec bg-white" id="leadership" aria-labelledby="xp">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="stack"><p class="eyebrow">Focused on a culture of excellence</p><h2 class="h2" id="xp">Leadership team</h2></div>
+          <p class="lead aside">At WRG, our people are what distinguish us. Management is proud to support a team culture that lets the company provide the service our clients deserve and have come to expect.</p>
+        </div>
+        <div class="leaders">
+          {leaders.map((l, i) => (
+            <article class={`leader rv${i ? ' d2' : ''}`}>
+              <Photo src={l.img.src} alt={`${l.name}, ${l.role.toLowerCase()} at WRG.`} max={l.img.max} position={l.img.pos} sizes="(min-width: 1024px) 560px, 100vw" />
+              <div class="leader-body"><h3 class="h3">{l.name}</h3><p class="topic">{l.role}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Values and why WRG -->
+    <section class="sec bg-canvas" aria-labelledby="hw">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="stack"><p class="eyebrow">Our values</p><h2 class="h2" id="hw">More than service and response time.</h2></div>
+          <p class="lead aside">With expertise in residential, commercial and hospitality properties, WRG gives property owners excellent service and fast response. But at WRG, it is about more than that.</p>
+        </div>
+        <div class="values four">
+          {values.map(([t, d], i) => <div class={`value light rv${i ? ` d${i + 1}` : ''}`}><b>{t}</b><p class="small muted">{d}</p></div>)}
+        </div>
+        <div class="why">
+          <h3 class="h3">Why WRG?</h3>
+          <ul class="why-list">{why.map((w) => <li><Icon name="check" /><span>{w}</span></li>)}</ul>
+          {reviewMode && <span class="review-flag">“Free estimate”, “Direct insurance billing”, “No money upfront” and “Competitive pricing” come from the previous site and are pending WRG confirmation</span>}
         </div>
       </div>
     </section>
@@ -45,21 +144,6 @@ import { reviewMode } from '../data/site';
       </div>
     </section>
 
-    <!-- How we work -->
-    <section class="sec sheet dark" data-tone="dark" aria-labelledby="hw">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="stack"><p class="eyebrow">How we work</p><h2 class="h2" id="hw">Three commitments behind the work.</h2></div>
-          <div class="aside">{reviewMode && <span class="review-flag">Proposed wording, pending WRG approval</span>}</div>
-        </div>
-        <div class="values">
-          <div class="value rv"><b>Clear communication</b><p class="small" style="color: #dcebef">Understand the scope, the current stage and the decisions ahead.</p></div>
-          <div class="value rv d2"><b>Respect for the property</b><p class="small" style="color: #dcebef">Plan the work around the spaces affected and the people who use them.</p></div>
-          <div class="value rv d3"><b>A documented process</b><p class="small" style="color: #dcebef">Keep relevant project information connected to the work being performed.</p></div>
-        </div>
-      </div>
-    </section>
-
     <!-- Credentials -->
     <section class="sec bg-canvas" aria-labelledby="cr">
       <div class="wrap">
@@ -72,7 +156,7 @@ import { reviewMode } from '../data/site';
           <div><span class="topic">Mold Removal · Florida</span><b>MRSR73</b><p class="small muted">Holder, validity, scope and jurisdiction pending validation.</p></div>
         </div>
         <ul class="cred" style="margin-top: 20px">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"></circle><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"></path></svg>Better Business Bureau (BBB)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"></circle><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"></path></svg><a href="https://www.bbb.org/us/fl/miami/profile/water-damage-restoration/the-water-restoration-group-0633-90131483" target="_blank" rel="noopener">BBB Accredited Business</a></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"></circle><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"></path></svg>IICRC member</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"></circle><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"></path></svg>EPA Lead-Safe Certified Firm</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"></circle><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"></path></svg>AIA Continuing Education Provider</li>
@@ -80,22 +164,6 @@ import { reviewMode } from '../data/site';
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"></circle><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"></path></svg>Community Associations Institute</li>
         </ul>
         <p class="small muted" style="margin-top: 16px; max-width: 80ch">The current site also shows OSHA, EPA, Florida DBPR and Florida Department of Financial Services logos. They stay out until WRG confirms whether each one is a credential, a registration or a reference.</p>
-      </div>
-    </section>
-
-    <!-- People / Our Experts -->
-    <section class="sec bg-white" id="experts" aria-labelledby="xp">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="stack"><p class="eyebrow">Our Experts</p><h2 class="h2" id="xp">The people behind the work</h2></div>
-          <div class="aside">{reviewMode && <span class="review-flag">Portraits approved. Names, roles and credentials pending</span>}</div>
-        </div>
-        <div class="people">
-          {experts.map((x) => (
-            <div class="person"><Photo src={x.src} alt={x.alt} max={x.max} position={x.pos} sizes="(min-width: 1024px) 380px, 50vw" /></div>
-          ))}
-          {reviewMode && <div class="person-slot"><figure class="ph"><div class="ph-in"></div></figure><span>Profile 3 · photo, name and role pending</span></div>}
-        </div>
       </div>
     </section>
 
@@ -113,7 +181,7 @@ import { reviewMode } from '../data/site';
       <div class="wrap">
         <div class="cta-grid">
           <div class="stack g16"><p class="eyebrow">Offices</p><h2 class="h2" id="cta">Miami · West Palm Beach · Smyrna</h2><a class="lnk" href="/locations/">Find your office</a></div>
-          <div class="callcard"><span class="small muted">24/7 Emergency Phone Support</span><a class="num-l" href="tel:+18443799283">(844) 379-9283</a><a class="btn btn-call" href="tel:+18443799283">Call now</a></div>
+          <div class="callcard"><span class="small muted">24/7 Emergency Phone Support</span><a class="num-l" href="tel:+18443799283">(844) 379-9283</a><div class="callcard-btns"><a class="btn btn-call" href="tel:+18443799283">Call now</a><CopyNumber /></div></div>
         </div>
       </div>
     </section>
