@@ -49,7 +49,7 @@ Estilos en `src/styles/motion.css`; comportamiento en `src/scripts/site.ts`. Tod
 | Cifras que suben en cascada y terminan juntas (~1,8 s) | Hero del home | `data-count-group` + `data-count` |
 | Zoom lento de la foto y título que se ensancha (la inclinación 3D se quitó el 23 nov 2026) | Tarjetas de servicio del home | `.svc-bg` |
 | Línea de progreso que se llena con el scroll y etapas que se encienden en orden | «How it works» | `data-progress` + `data-step` |
-| Carrusel de reseñas: avanza de forma continua dentro del ancho del contenido; solo se detiene mientras el cursor o el foco del teclado están sobre él (7 dic 2026: se quitaron el botón de pausa y el frenado al centrar la sección) | Reseñas del home | `data-marquee` |
+| Carrusel de reseñas: avanza de forma continua desde el borde del contenido (a la izquierda, sin tocar la línea guía) hasta el borde derecho de la ventana, sin desvanecido a la derecha; se detiene mientras el cursor o el foco del teclado están sobre él. El ancho de cada tarjeta depende del largo de la reseña para igualar alturas, y en móvil se ocultan las de más de 230 caracteres | Reseñas del home | `data-marquee`, `--w` |
 | Zoom lento de la imagen | Artículos del home | `.ins-bg`, `.ins-thumb` |
 | «Copy number»: dibuja un check, se pone verde y dice «Copied» 1,8 s | Cierre del home y banda final de las páginas interiores | `CopyNumber.astro` (`data-copy`) |
 | Entrada escalonada | Tarjetas de servicios, oficinas, reseñas y artículos | `.rv` + `.d2`…`.d6` |
