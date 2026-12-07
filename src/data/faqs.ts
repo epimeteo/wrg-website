@@ -37,7 +37,7 @@ export const faqGroups: FaqGroup[] = [
     id: 'offices',
     title: 'Offices and coverage',
     items: [
-      { q: 'Where are WRG’s offices?', a: 'Miami, FL (corporate headquarters, 555 NW 95th St, Miami, FL 33150); West Palm Beach, FL (1705 Donna Road, Unit #10, West Palm Beach, FL 33409); and Smyrna, GA (5028 S Atlanta Rd SE, Smyrna, GA 30080).' },
+      { q: 'Where are WRG’s offices?', a: 'Miami, FL (corporate headquarters, 555 NW 95th St, Miami, FL 33150); West Palm Beach, FL (1500 N Florida Mango Rd. Ste. 16, West Palm Beach, FL 33409); and Smyrna, GA (5028 S Atlanta Rd SE, Smyrna, GA 30080).' },
       { q: 'How do I know if my area is covered?', a: `Call ${company.phone.display} with the property address. The team will confirm service for your location.` },
       { q: 'Does 24/7 mean the offices are open around the clock?', a: '24/7 availability refers to phone support. Office visits are not implied.' },
     ],

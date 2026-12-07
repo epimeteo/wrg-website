@@ -230,12 +230,10 @@ if (page) {
     update();
   });
 
-  /* Review carousel: drifts on its own, slows down while the section sits in
-     the middle of the screen so people can read, and stops on hover, focus or
-     the pause button (WCAG 2.2.2). */
+  /* Review carousel: drifts continuously; it stops while the pointer is over
+     it or a card has keyboard focus, so a review can be read. */
   page.querySelectorAll<HTMLElement>('[data-marquee]').forEach((box) => {
     const track = box.querySelector<HTMLElement>('[data-marquee-track]');
-    const btn = box.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
     if (!track || reduce) return;
     const items = Array.from(track.children) as HTMLElement[];
     items.forEach((it) => {
@@ -247,24 +245,16 @@ if (page) {
     });
     box.setAttribute('data-live', '');
     box.querySelector('[tabindex]')?.removeAttribute('tabindex');
-    if (btn) btn.hidden = false;
-    const FAST = 42;
-    const SLOW = 9;
+    const SPEED = 42;
     let x = 0;
-    let v = FAST;
-    let paused = false;
+    let v = SPEED;
     let held = false;
     let last = performance.now();
     const loop = (now: number) => {
       const dt = Math.min(64, now - last) / 1000;
       last = now;
-      const r = box.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const center = Math.abs(r.top + r.height / 2 - vh / 2) / (vh / 2);
-      const target = paused || held ? 0 : center < 0.55 ? SLOW : FAST;
-      v += (target - v) * Math.min(1, dt * 2.5);
-      const half = track.scrollWidth / 2;
-      x = (x + v * dt) % half;
+      v += ((held ? 0 : SPEED) - v) * Math.min(1, dt * 4);
+      x = (x + v * dt) % (track.scrollWidth / 2);
       track.style.transform = `translate3d(${-x}px,0,0)`;
       requestAnimationFrame(loop);
     };
@@ -273,11 +263,6 @@ if (page) {
     box.addEventListener('pointerleave', () => (held = false));
     box.addEventListener('focusin', () => (held = true));
     box.addEventListener('focusout', () => (held = false));
-    btn?.addEventListener('click', () => {
-      paused = !paused;
-      btn.setAttribute('aria-pressed', String(paused));
-      btn.querySelector('span')!.textContent = paused ? 'Play' : 'Pause';
-    });
   });
 
   /* "Copy number": copies the phone number, draws a check and says "Copied" for 1.8 s. */
