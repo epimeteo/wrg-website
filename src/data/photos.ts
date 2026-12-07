@@ -137,11 +137,11 @@ export const aboutHero: Img = {
   max: 1080,
 };
 
-/** About · Our Experts. Portraits approved for publication; names, roles and
-    credentials are still pending, so none are shown. */
+/** About · Leadership team: Henry Dow (Founder & CEO) and Monica Martinez
+    (Sales Manager), as published on WRG's previous About page. */
 export const experts: Img[] = [
-  { src: profile1, alt: 'Portrait of a member of the WRG team in a blue blazer and white shirt.', pos: '50% 30%', max: 800 },
-  { src: profile2, alt: 'Portrait of a member of the WRG team in a black blazer and blue top.', pos: '50% 30%', max: 800 },
+  { src: profile1, alt: 'Henry Dow, founder and CEO of WRG.', pos: '50% 30%', max: 800 },
+  { src: profile2, alt: 'Monica Martinez, sales manager at WRG.', pos: '50% 30%', max: 800 },
 ];
 
 export const miamiContext: Img = {
