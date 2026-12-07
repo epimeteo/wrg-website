@@ -19,7 +19,7 @@ Mientras `PUBLIC_REVIEW_MODE` no sea `false`, el sitio muestra estas advertencia
 
 ## Datos operativos
 
-- [x] Dirección de West Palm Beach: confirmada por el cliente, 1705 Donna Road, Unit #10 (12 nov 2026).
+- [x] Dirección de West Palm Beach: 1500 N Florida Mango Rd. Ste. 16, West Palm Beach, FL 33409 (corregida por el cliente el 7 dic 2026; antes se usaba 1705 Donna Road, Unit #10).
 - [ ] Disponibilidad de cada servicio por oficina y cobertura detallada.
 - [ ] Licencias (CGC1526082, MRSR73) y badges: titular, vigencia, alcance y jurisdicción. No presentar credenciales de Florida como autorización en Georgia.
 
