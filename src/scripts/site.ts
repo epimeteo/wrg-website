@@ -17,6 +17,7 @@ if (root && page) {
     const els = [...page.querySelectorAll<HTMLElement>('.wrg-main, .wrg-foot'), bar];
     els.forEach((el) => (on ? el.setAttribute('inert', '') : el.removeAttribute('inert')));
     document.documentElement.style.overflow = on ? 'hidden' : '';
+    document.documentElement.toggleAttribute('data-menu-open', on);
   };
 
   const setGroup = (key: string | null) => {
@@ -250,15 +251,34 @@ if (page) {
     let v = SPEED;
     let held = false;
     let last = performance.now();
+    // The loop only runs while the carousel is on screen and the menu is closed.
+    let visible = false;
+    let running = false;
+    let half = track.scrollWidth / 2;
     const loop = (now: number) => {
+      if (!visible || document.documentElement.hasAttribute('data-menu-open')) {
+        running = false;
+        return;
+      }
       const dt = Math.min(64, now - last) / 1000;
       last = now;
       v += ((held ? 0 : SPEED) - v) * Math.min(1, dt * 4);
-      x = (x + v * dt) % (track.scrollWidth / 2);
+      x = (x + v * dt) % half;
       track.style.transform = `translate3d(${-x}px,0,0)`;
       requestAnimationFrame(loop);
     };
-    requestAnimationFrame(loop);
+    const start = () => {
+      if (running || !visible) return;
+      running = true;
+      last = performance.now();
+      requestAnimationFrame(loop);
+    };
+    new IntersectionObserver((entries) => {
+      visible = entries.some((e) => e.isIntersecting);
+      start();
+    }).observe(box);
+    new MutationObserver(start).observe(document.documentElement, { attributes: true, attributeFilter: ['data-menu-open'] });
+    window.addEventListener('resize', () => (half = track.scrollWidth / 2));
     box.addEventListener('pointerenter', () => (held = true));
     box.addEventListener('pointerleave', () => (held = false));
     box.addEventListener('focusin', () => (held = true));

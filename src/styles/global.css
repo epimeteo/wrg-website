@@ -220,7 +220,7 @@
 .menu{position:fixed;inset:0;z-index:100;visibility:hidden;pointer-events:none;transition:visibility 0s linear var(--tm)}
 .menu[data-open="true"]{visibility:visible;pointer-events:auto;transition-delay:0s}
 .menu.is-static{position:relative;inset:auto;height:var(--sh,860px);z-index:1}
-.menu-scrim{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;background:rgba(3,22,29,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;cursor:pointer;transition:opacity var(--tm) var(--ease)}
+.menu-scrim{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;background:rgba(3,22,29,.62);opacity:0;cursor:pointer;transition:opacity var(--tm) var(--ease)}
 .menu[data-open="true"] .menu-scrim{opacity:1}
 .menu-cq{position:absolute;inset:0;container-type:inline-size;pointer-events:none}
 .menu-panel{pointer-events:auto;position:absolute;top:10px;right:10px;bottom:10px;width:min(900px,calc(100% - 20px));display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);border-radius:var(--r-feat);overflow:hidden;color:#fff;background:var(--abyss);box-shadow:0 30px 80px rgba(2,20,27,.4);opacity:0;transform:translateX(40px);transition:transform var(--tm) var(--ease),opacity 260ms var(--ease)}

@@ -10,13 +10,13 @@
 .wrg-page[data-rv] .rv:not([data-in]){transform:translateY(18px)}
 .rv.d2{transition-delay:80ms}.rv.d3{transition-delay:160ms}.rv.d4{transition-delay:240ms}.rv.d5{transition-delay:320ms}.rv.d6{transition-delay:400ms}
 
-/* Live dot: the only looping animation -------------------------------------- */
-@keyframes wrg-pulse{
-  0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}
-  70%{box-shadow:0 0 0 7px color-mix(in srgb,var(--red) 0%,transparent)}
-  100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 0%,transparent)}
-}
-.hdr-util::before,.live-dot{animation:wrg-pulse 2.2s var(--ease) infinite}
+/* Live dot: the only looping animation. The ring is a pseudo-element animated
+   with transform/opacity only, so it runs on the compositor (no repaints). */
+@keyframes wrg-pulse{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.8);opacity:0}}
+.hdr-util{position:relative}
+.hdr-util::after{content:"";position:absolute;left:20px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--red);pointer-events:none;animation:wrg-pulse 2.2s var(--ease) infinite}
+.live-dot{position:relative}
+.live-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--red);pointer-events:none;animation:wrg-pulse 2.2s var(--ease) infinite}
 
 /* Call now: one expanding ring on hover, a small press on click -------------- */
 @keyframes wrg-ring{
@@ -139,3 +139,13 @@
 .btn-copy[data-copied] .check-ic{opacity:1}
 .btn-copy[data-copied] .check-ic path{stroke-dashoffset:0;transition:stroke-dashoffset 420ms var(--ease) 60ms}
 .callcard-btns{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Menu performance ------------------------------------------------------------
+   While the menu is open the page behind it is static: looping animations
+   pause (the carousel stops in JS too), and the panel gets its own layer so
+   hover effects inside it never repaint the page. */
+html{scrollbar-gutter:stable}
+.menu-panel{contain:layout paint;will-change:transform,opacity}
+.menu:not([data-open="true"]) .menu-panel{will-change:auto}
+html[data-menu-open] .wrg-main *,html[data-menu-open] .hdr *{animation-play-state:paused!important}
+.nav-row .lbl{will-change:transform}
